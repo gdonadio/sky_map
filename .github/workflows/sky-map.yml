@@ -6,13 +6,21 @@ name: Generate Sky Map
 # GitHub cron runs on UTC, so each window gets four tries an hour apart:
 #   06-09 UTC = 1-4 AM EST / 2-5 AM EDT
 #   17-20 UTC = 12-3 PM EST / 1-4 PM EDT
+# GitHub's own cron is often hours late or skipped, so the main trigger is
+# cron-job.org, which calls the workflow_dispatch API at fixed Boston times
+# (4:30 + 5:30 AM, 1:30 + 2:30 PM). The schedule below is only a backup.
 # The first try that succeeds writes output/sky_map_status.txt; later tries
 # see it and stop early. If a run fails, the next try makes the map.
-# Running it by hand (workflow_dispatch) always regenerates.
+# To regenerate by hand, use "Run workflow" and tick "force".
 on:
   schedule:
     - cron: "17 6-9,17-20 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Regenerate even if this map is already done"
+        type: boolean
+        default: false
 
 concurrency:
   group: sky-map-main
@@ -46,22 +54,22 @@ jobs:
           cat "$GITHUB_OUTPUT"
 
       - name: Set up Python
-        if: github.event_name == 'workflow_dispatch' || steps.check.outputs.needed == 'true'
+        if: inputs.force == true || steps.check.outputs.needed == 'true'
         uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Install dependencies
-        if: github.event_name == 'workflow_dispatch' || steps.check.outputs.needed == 'true'
+        if: inputs.force == true || steps.check.outputs.needed == 'true'
         run: pip install -r requirements.txt
 
       - name: Generate sky map
-        if: github.event_name == 'workflow_dispatch' || steps.check.outputs.needed == 'true'
+        if: inputs.force == true || steps.check.outputs.needed == 'true'
         run: python sky_map_bw.py
 
       - name: Commit updated image
         id: commit_image
-        if: github.event_name == 'workflow_dispatch' || steps.check.outputs.needed == 'true'
+        if: inputs.force == true || steps.check.outputs.needed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

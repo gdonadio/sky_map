@@ -11,8 +11,8 @@ Twice a day it draws the sky at sunrise or sunset and adds:
 
 | Map | Made by GitHub Actions | Shown on the Inkplate | Hourly table | Forecast lines |
 |---|---|---|---|---|
-| Sunrise | overnight (four tries, 1-5 AM) | 5:30 AM | 6 AM - 9 PM | This morning / This afternoon |
-| Sunset | during the day (four tries, 12-4 PM) | 4:30 PM | 5 PM - 8 AM | This evening / Overnight |
+| Sunrise | 4:30 AM via cron-job.org (retry 5:30; GitHub cron backup) | 5:30 AM | 6 AM - 9 PM | This morning / This afternoon |
+| Sunset | 1:30 PM via cron-job.org (retry 2:30; GitHub cron backup) | 4:30 PM | 5 PM - 8 AM | This evening / Overnight |
 
 Each successful run writes `output/sky_map_status.txt`; later tries in the same window see it and stop. A failed run is retried by the next try.
 
