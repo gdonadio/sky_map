@@ -19,7 +19,7 @@ Each successful run writes `output/sky_map_status.txt`; later tries in the same 
 ## Contents
 
 - `sky_map_bw.py`: main script, writes `output/sky_map_bw.png`
-- `sky_map_for_inkplate10.ino`: Inkplate code that downloads the image at 5:30 AM and 4:30 PM
+- `sky_map_for_inkplate10/sky_map_for_inkplate10.ino`: Inkplate code that downloads the image at 5:30 AM and 4:30 PM
 - `.github/workflows/sky-map.yml`: the schedule
 
 ## Usage
